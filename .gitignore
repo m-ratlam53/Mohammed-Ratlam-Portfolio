@@ -1,0 +1,9 @@
+node_modules
+dist
+.env
+.env.local
+# Raw screenshots can contain private details. The site uses the cleaned copies in public/work.
+screenshots
+
+.vercel
+.env*

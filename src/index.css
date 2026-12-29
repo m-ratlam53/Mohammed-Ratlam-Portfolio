@@ -1,0 +1,184 @@
+@import 'tailwindcss';
+
+:root {
+  --bg: #f6f6f3;
+  --surface: #ffffff;
+  --ink: #161616;
+  --muted: #5b5b55;
+  --line: #d9d9d2;
+  --field: #85857d;
+  --accent: #0b7a55;
+  --on-accent: #ffffff;
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --bg: #0b1310;
+  --surface: #14201b;
+  --ink: #f1f5f1;
+  --muted: #a3b3aa;
+  --line: #26362f;
+  --field: #6d8378;
+  --accent: #3dd6a0;
+  --on-accent: #0b1f18;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Inter Variable', sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+    overflow-x: clip;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  button { cursor: pointer; }
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* Opening a case study: the 3D scene shrinks into the project's cover image. */
+::view-transition-group(cover) { animation-duration: 0.65s; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* The skills globe. Skills.jsx moves each .orb; data-show says how much of it to reveal. */
+.globe {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 43rem);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--accent), transparent 86%), transparent 88%);
+}
+.globe:active { cursor: grabbing; }
+.orb {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  width: 7.5rem;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.15;
+  will-change: transform;
+}
+.orb svg {
+  width: 2.75rem;
+  height: 2.75rem;
+  color: color-mix(in oklab, var(--c, var(--ink)), var(--ink) 22%);
+  transition: opacity 0.3s;
+}
+.orb span { transition: opacity 0.3s; text-shadow: 0 0 6px var(--bg), 0 0 6px var(--bg), 0 0 3px var(--bg); }
+.orb:not([data-show='full']) span { opacity: 0; }
+.orb[data-show='logo'] svg { opacity: 0.6; }
+.orb[data-show='faint'] svg { opacity: 0.16; }
+@media (max-width: 40rem) {
+  .orb { gap: 0.2rem; width: 5.75rem; font-size: 0.8125rem; }
+  .orb svg { width: 1.65rem; height: 1.65rem; }
+}
+.area {
+  min-height: 2.75rem;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  color: var(--muted);
+  font-weight: 600;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+}
+.area:hover { color: var(--ink); }
+.area[aria-pressed='true'] { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
+@media (min-width: 64rem) {
+  .area { border: 0; padding-inline: 0; font-family: var(--font-display); font-size: 1.9rem; font-weight: 700; line-height: 1.2; }
+  .area[aria-pressed='true'] { color: var(--accent); background: none; }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 77.5rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding: 0.5rem 1.25rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--field);
+  font-weight: 600;
+  font-size: 1rem;
+  white-space: nowrap;
+  transition: border-color 0.2s, background-color 0.2s, translate 0.2s;
+  &:hover { border-color: var(--ink); }
+  &:active { translate: 0 1px; }
+}
+@utility btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  &:hover { background: color-mix(in oklab, var(--accent), var(--ink) 18%); border-color: transparent; }
+}
+@utility link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  color: var(--accent);
+  font-weight: 600;
+  text-underline-offset: 0.3em;
+  &:hover { text-decoration: underline; }
+}
+@utility field {
+  width: 100%;
+  min-height: 2.875rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--field);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1rem;
+}
