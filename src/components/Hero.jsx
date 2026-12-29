@@ -8,13 +8,15 @@ import Icon from './Icon'
 import Scene, { hasWebGL } from './Scene'
 
 const StackScene = lazy(() => import('../three/StackScene'))
+const isPhone = window.matchMedia('(max-width: 48rem)').matches
 const headline = ['I build and ship', 'full-stack', 'web apps.']
 
 export default function Hero() {
   const ref = useRef(null)
   const theme = useTheme()
   const reduced = !!useReducedMotion()
-  const started = useStarted(1200)
+  // Phones get a few seconds to settle first. Touching or scrolling starts it straight away.
+  const started = useStarted(isPhone ? 4000 : 1200)
   const inView = useInView(ref)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   const [index, setIndex] = useState(0)
