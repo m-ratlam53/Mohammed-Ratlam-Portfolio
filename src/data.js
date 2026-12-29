@@ -92,7 +92,7 @@ export const projects = [
     name: 'NexEvent',
     kind: 'Event discovery and registration platform',
     summary: 'Organizers publish and manage events. Participants find them, reserve a seat or join the waitlist.',
-    highlights: ['AI-generated posters', 'Automatic waitlists', 'Organizer analytics'],
+    highlights: ['25+ secured API endpoints', 'Waitlist that fills open seats', 'AI-generated posters'],
     tags: ['React', 'Node.js', 'Express', 'MongoDB'],
     url: 'https://nexevent-a3yp.onrender.com',
     urlNote: 'You’ll need to sign up to look around. The first load can take a minute.',
@@ -116,14 +116,22 @@ export const projects = [
         body: ['Participants search and filter events, see recommended ones, and check how many seats are left before registering. If an event is full, they join the waitlist automatically.', 'In-person events show an interactive map with directions to the venue.'],
       },
       {
+        title: 'A waitlist that fills itself',
+        body: ['The waitlist is first come, first served. When a seat opens up, the next person in line gets it automatically.', 'The app also sends email confirmations, calendar invites and a reminder 24 hours before the event.'],
+      },
+      {
         title: 'For organizers',
         body: ['Organizers draft, publish, edit and cancel events, set the capacity and see who has registered. Lists can be exported as CSV, and charts show registrations and attendance.'],
         image: { src: '/work/nexevent-dashboard.webp', w: 1890, h: 870, alt: 'NexEvent organizer dashboard with totals for events, registrations and available seats above a list of events' },
       },
       {
         title: 'Posters made with AI',
-        body: ['Organizers can upload their own event poster or generate one. They pick a style, such as corporate, festive or retro, and can add instructions of their own.', 'The poster comes back with the event’s name, date, time and venue already on it.'],
+        body: ['Organizers can upload their own event poster or generate one. They pick a style, such as corporate, festive or retro, and can add instructions of their own.', 'An image model (FLUX) creates the artwork. The event’s name, date, time and venue are added on top in the browser, so they stay accurate.'],
         image: { src: '/work/nexevent-poster.webp', w: 1360, h: 816, alt: 'NexEvent poster generator with six style choices and a finished poster for an AI Founders Meetup' },
+      },
+      {
+        title: 'Security',
+        body: ['More than 25 REST API endpoints are protected with JWT and Google sign-in. Participants and organizers have separate permissions, email addresses are verified, and each route has its own rate limit.'],
       },
     ],
   },
@@ -200,13 +208,26 @@ export const projects = [
 export const skills = [
   ['Frontend', ['React', 'JavaScript', 'HTML5', 'Responsive web design', 'Tailwind CSS', 'CSS3']],
   ['Languages', ['Java', 'SQL']],
-  ['Backend', ['Node.js', 'Express', 'Spring Boot', 'REST APIs', 'JWT', 'MVC']],
-  ['Databases', ['MongoDB', 'PostgreSQL', 'MySQL']],
-  ['Tools', ['Git', 'GitHub', 'Docker', 'Postman', 'Render', 'AI-assisted development (Claude Code)']],
+  ['Backend', ['Node.js', 'Express', 'Spring Boot', 'REST APIs', 'MVC']],
+  ['Security', ['Spring Security', 'JWT', 'Google OAuth']],
+  ['Databases', ['MongoDB', 'PostgreSQL', 'Microsoft SQL Server', 'MySQL']],
+  ['Tools', ['Git', 'GitHub', 'Docker', 'Postman', 'Playwright', 'Render', 'AI-assisted development (Claude Code)']],
   ['Cloud', ['Cloud computing', 'Microsoft Azure fundamentals']],
 ]
 
 export const timeline = [
+  {
+    dates: 'May 2026 – Dec 2026',
+    title: 'Backend Developer Intern',
+    place: 'ICAR – National Soybean Research Institute, Indore',
+    points: [
+      'Built the Node.js and Express backend of a portal that replaces PDF and Excel reporting of soybean disease trials for 15 research centres across India, in a team of 10 interns.',
+      'Designed a 32-table relational schema covering nine plant-pathology trial modules.',
+      'Developed REST APIs with parameterized SQL, role-based access and an approval workflow that locks records.',
+      'Migrated the database and backend from MySQL to Microsoft SQL Server, then regression-tested 148 API routes.',
+      'Deployed the portal to production on ICAR’s Windows Server and IIS after rehearsing the release on a matching virtual machine.',
+    ],
+  },
   { dates: 'Aug 2025 – Present', title: 'Master of Computer Applications (MCA)', place: 'SGSITS, Indore' },
   { dates: 'Aug 2022 – May 2025', title: 'Bachelor of Computer Applications (BCA)', place: 'Medi-Caps University, Indore', note: 'CGPA 9.46/10' },
   {

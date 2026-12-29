@@ -3,6 +3,7 @@ import { useReducedMotion } from 'framer-motion'
 import {
   siClaude, siCss, siDocker, siExpress, siGit, siGithub, siHtml5, siJavascript, siJsonwebtokens, siMongodb,
   siMysql, siNodedotjs, siPostgresql, siPostman, siReact, siRender, siSpringboot, siTailwindcss,
+  siSpringsecurity, siGoogle,
 } from 'simple-icons'
 import { skills } from '../data'
 import Icon from './Icon'
@@ -11,9 +12,12 @@ const logos = {
   React: siReact, JavaScript: siJavascript, HTML5: siHtml5, CSS3: siCss, 'Tailwind CSS': siTailwindcss,
   'Node.js': siNodedotjs, Express: siExpress, 'Spring Boot': siSpringboot, JWT: siJsonwebtokens, MongoDB: siMongodb, MySQL: siMysql, PostgreSQL: siPostgresql,
   Git: siGit, GitHub: siGithub, Docker: siDocker, Postman: siPostman, Render: siRender, 'AI-assisted development (Claude Code)': siClaude,
+  'Spring Security': siSpringsecurity, 'Google OAuth': siGoogle,
 }
 // Skills without a logo of their own get a simple line drawing.
 const drawings = {
+  'Microsoft SQL Server': 'M4 6c0-1.660 3.580-3 8-3s8 1.340 8 3-3.580 3-8 3-8-1.340-8-3zM4 6v12c0 1.660 3.580 3 8 3s8-1.340 8-3V6M4 12c0 1.660 3.580 3 8 3s8-1.340 8-3',
+  Playwright: 'M4 4h16v16H4zM4 9h16M9 14.500l2 2 4-4',
   Java: 'M4 10h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 11h1.500a2.500 2.500 0 0 1 0 5H17M8 7c-1.500-1.500 1.500-2.500 0-4M12.500 7c-1.500-1.500 1.500-2.500 0-4',
   'Responsive web design': 'M2 4h14v5M2 4v11h9M7 19h4M15 11h7v10h-7z',
   SQL: 'M3 4h18v16H3zM3 9.500h18M3 14.700h18M9.500 9.500V20',
