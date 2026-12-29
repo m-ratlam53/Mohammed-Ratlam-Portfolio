@@ -23,11 +23,11 @@ export default function Home() {
         <h2 id="projects-title" className="sr-only">Projects</h2>
         <Showcase />
       </section>
-      <Section id="skills" title="What I work with">
-        <Skills />
-      </Section>
       <Section id="experience" title="Experience and education">
         <Timeline />
+      </Section>
+      <Section id="skills" title="What I work with">
+        <Skills />
       </Section>
       <section id="about" aria-labelledby="about-title" className="border-y border-line bg-surface">
         <div className="wrap py-20 sm:py-28">

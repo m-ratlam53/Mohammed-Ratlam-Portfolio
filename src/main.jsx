@@ -41,13 +41,24 @@ function App() {
         </Routes>
       </main>
       <footer className="wrap">
-        <p className="border-t border-line py-8 text-sm text-muted">
+        <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-3 border-t border-line py-8">
+        <ul className="flex flex-wrap gap-x-7">
+          <li><a className="link break-all" href={`mailto:${person.email}`}>{person.email}</a></li>
+          <li><a className="link" href={person.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></li>
+          <li><a className="link" href={person.github} target="_blank" rel="noreferrer">GitHub</a></li>
+          <li><a className="link" href={person.resume} target="_blank" rel="noreferrer">Resume</a></li>
+        </ul>
+        <p className="text-sm text-muted">
           © {new Date().getFullYear()} {person.name}. Built with React, Three.js and Framer Motion.
         </p>
+        </div>
       </footer>
     </>
   )
 }
+
+// The built pages carry a title for search engines. From here on, each page sets its own.
+document.querySelector('title')?.remove()
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

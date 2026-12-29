@@ -1,6 +1,8 @@
 // Turns the raw files in /screenshots into the web-ready images in /public/work.
 // Run with: npm run images
+import { mkdirSync } from 'node:fs'
 import sharp from 'sharp'
+import { projects } from '../src/data.js'
 
 const src = (n) => `screenshots/${n}.png`
 const out = (n) => `public/work/${n}.webp`
@@ -49,4 +51,16 @@ const jobs = [
   sharp(src('spendwise-chart')).extract({ left: 240, top: 6, width: 1440, height: 874 }).resize(1280, 800, { fit: 'cover' }).webp({ quality: 82 }).toFile(out('face-spendwise')),
 ]
 await Promise.all(jobs)
+
+// Link preview images: each project's cover on its own colour.
+mkdirSync('public/og', { recursive: true })
+for (const p of projects) {
+  const cover = await sharp(`public${p.cover.src}`).resize(1040, 560, { fit: 'cover', position: 'left top' }).png().toBuffer()
+  const round = Buffer.from('<svg width="1040" height="560"><rect width="1040" height="600" rx="18"/></svg>')
+  const card = await sharp(cover).composite([{ input: round, blend: 'dest-in' }]).png().toBuffer()
+  await sharp({ create: { width: 1200, height: 630, channels: 3, background: p.color } })
+    .composite([{ input: card, left: 80, top: 70 }])
+    .jpeg({ quality: 86 })
+    .toFile(`public/og/${p.slug}.jpg`)
+}
 console.log(`${jobs.length} images written to public/work`)

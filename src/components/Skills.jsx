@@ -180,6 +180,7 @@ export default function Skills() {
   const drop = () => { spin.current.drag = null }
 
   return (
+    <>
     <div className="grid items-center gap-x-12 gap-y-8 lg:grid-cols-[1fr_1.9fr]">
       <div role="group" aria-label="Show skills by area" className="flex flex-wrap gap-x-2 gap-y-2 lg:flex-col lg:items-start lg:gap-y-1">
         {[['All skills', null], ...skills.map(([g]) => [g, g])].map(([label, g]) => (
@@ -189,7 +190,7 @@ export default function Skills() {
       <div className="relative">
         <div ref={stage} className="globe" onPointerDown={grab} onPointerMove={move} onPointerUp={drop} onPointerCancel={drop}>
           <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 size-full text-accent" />
-          <ul aria-label="Skills">
+          <ul aria-hidden="true">
             {orbs.map((o, i) => (
               <li key={o.name} ref={(n) => { items.current[i] = n }} className="orb" data-show="faint" style={logos[o.name] && !dark.has(logos[o.name].hex) ? { '--c': `#${logos[o.name].hex}` } : undefined}>
                 <Logo name={o.name} />
@@ -205,5 +206,15 @@ export default function Skills() {
         )}
       </div>
     </div>
+      {/* Everything at a glance, for anyone scanning for one skill. */}
+      <dl className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-line pt-10 sm:grid-cols-4 lg:grid-cols-7">
+        {skills.map(([area, list]) => (
+          <div key={area}>
+            <dt className="font-display text-lg font-bold">{area}</dt>
+            {list.map((name) => <dd key={name} className="mt-2.5 text-base leading-snug text-muted">{name}</dd>)}
+          </div>
+        ))}
+      </dl>
+    </>
   )
 }

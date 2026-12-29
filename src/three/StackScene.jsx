@@ -21,6 +21,8 @@ const wire = new THREE.BoxGeometry(0.016, 0.016, 1)
 const packet = new THREE.BoxGeometry(0.11, 0.11, 0.11)
 const DISPLAY = '"Bricolage Grotesque Variable", sans-serif'
 const TEXT = '"Inter Variable", sans-serif'
+// Phones skip the shadows, which are the slowest part to draw.
+const small = window.matchMedia('(max-width: 48rem)').matches
 
 const plateLabel = (title, detail, bg, ink) =>
   drawn(1280, 800, (g) => {
@@ -74,7 +76,7 @@ function Drum({ x, y, c }) {
   )
 }
 
-function Stack({ projects, index, theme, playing, reduced, progress, textures, onReady, drag, side }) {
+function Stack({ projects, index, theme, playing, reduced, progress, textures, onReady, drag, side, interactive }) {
   const c = COLORS[theme]
   const { viewport, size } = useThree()
   const root = useRef()
@@ -151,7 +153,9 @@ function Stack({ projects, index, theme, playing, reduced, progress, textures, o
   })
 
   const wide = side && size.width >= 1024
-  const scale = wide ? Math.min((viewport.width * 0.5) / 4.6, viewport.height / 5.7) : Math.min(viewport.width / 4.7, viewport.height / 5.7)
+  // Leave a strip at the bottom of the wide layout for the project names.
+  const strip = wide ? (interactive ? 84 / size.height : 0) : 0
+  const scale = wide ? Math.min((viewport.width * 0.5) / 4.6, (viewport.height * (1 - strip)) / 5.6) : Math.min(viewport.width / 4.7, viewport.height / 5.7)
   const corners = [
     [W / 2 - 0.12, -H / 2 - 0.02],
     [-W / 2 - 0.02, H / 2 - 0.12],
@@ -164,7 +168,7 @@ function Stack({ projects, index, theme, playing, reduced, progress, textures, o
         <orthographicCamera attach="shadow-camera" args={[-5, 5, 5, -5, 0.1, 20]} />
       </directionalLight>
       <pointLight position={[5, -1, 3]} intensity={theme === 'dark' ? 45 : 12} color={c.wire} />
-      <group scale={scale} position-x={wide ? viewport.width * 0.245 : 0}>
+      <group scale={scale} position-x={wide ? viewport.width * 0.245 : 0} position-y={(viewport.height * strip) / 2}>
         <group ref={root} rotation={[-0.98, 0, 0.6]}>
           <group ref={top}>
             <mesh geometry={plate.body} castShadow><meshStandardMaterial color={c.side} roughness={0.4} metalness={0.3} /></mesh>
@@ -235,8 +239,8 @@ export default function StackScene({ projects, active, interactive = false, ...p
   if (!textures) return null
   return (
     <div className={`h-full w-full ${interactive ? 'cursor-grab touch-pan-y active:cursor-grabbing' : 'pointer-events-none'}`} {...handlers}>
-      <Canvas flat shadows="percentage" dpr={[1, 1.75]} frameloop={active ? 'always' : 'never'} camera={{ fov: 26, position: [0, 0, 11] }} style={{ pointerEvents: 'none' }}>
-        <Stack projects={projects} textures={textures} drag={drag} {...props} />
+      <Canvas flat shadows={small ? false : 'percentage'} dpr={[1, small ? 1.5 : 1.75]} frameloop={active ? 'always' : 'never'} camera={{ fov: 26, position: [0, 0, 11] }} style={{ pointerEvents: 'none' }}>
+        <Stack projects={projects} textures={textures} drag={drag} interactive={interactive} {...props} />
       </Canvas>
     </div>
   )

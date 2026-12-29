@@ -74,7 +74,9 @@ function Hall({ projects, progress }) {
     const x = tall ? 1.75 : 0
     const y = tall ? 0.1 : -0.1
     // On phones the text sits below, so slide the whole view up to make room.
-    if (tall) camera.setViewOffset(size.width, size.height, 0, size.height * 0.2, size.width, size.height)
+    // Shorter phones have less room above the text, so they need a bigger shift.
+    const lift = 0.2 + 0.1 * Math.min(Math.max((aspect - 0.48) / 0.14, 0), 1)
+    if (tall) camera.setViewOffset(size.width, size.height, 0, size.height * lift, size.width, size.height)
     else if (camera.view) camera.clearViewOffset()
     camera.position.x = damp(camera.position.x, x + pointer.current.x * 0.35, 5, dt)
     camera.position.y = damp(camera.position.y, y - pointer.current.y * 0.15, 5, dt)

@@ -4,7 +4,7 @@ import { person } from '../data'
 import { toggleTheme, useTheme } from '../theme'
 import Icon from './Icon'
 
-const links = ['Projects', 'Skills', 'Experience', 'About', 'Contact']
+const links = ['Projects', 'Experience', 'Skills', 'About', 'Contact']
 
 export default function Header() {
   const theme = useTheme()

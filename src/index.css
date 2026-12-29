@@ -134,6 +134,23 @@
   .area[aria-pressed='true'] { color: var(--accent); background: none; }
 }
 
+/* Project text in the 3D hall. On phones it sits on a solid shade that fades out at both ends. */
+.project-text { width: 100%; }
+@media (max-width: 63.99rem) {
+  .project-text {
+    position: relative;
+    padding-top: 5rem;
+    background: linear-gradient(to bottom, transparent, var(--shade) 5rem);
+  }
+  .project-text::after {
+    content: '';
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 6rem;
+    background: linear-gradient(to bottom, var(--shade), transparent);
+  }
+}
+
 @utility wrap {
   width: 100%;
   max-width: 77.5rem;

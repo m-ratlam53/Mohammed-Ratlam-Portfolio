@@ -2,6 +2,7 @@ import { lazy, useCallback, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useInView, useReducedMotion, useScroll } from 'framer-motion'
 import { person, projects } from '../data'
+import { useStarted } from '../start'
 import { useTheme } from '../theme'
 import Icon from './Icon'
 import Scene, { hasWebGL } from './Scene'
@@ -13,6 +14,7 @@ export default function Hero() {
   const ref = useRef(null)
   const theme = useTheme()
   const reduced = !!useReducedMotion()
+  const started = useStarted(1200)
   const inView = useInView(ref)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   const [index, setIndex] = useState(0)
@@ -23,8 +25,8 @@ export default function Hero() {
 
   return (
     <section ref={ref} className="relative overflow-clip lg:grid lg:min-h-[calc(100svh-4.5rem)] lg:items-center">
-      <div className="wrap pointer-events-none relative z-10 pt-10 lg:py-16">
-        <h1 className="text-[clamp(2.6rem,11.8vw,5rem)] leading-[0.95] tracking-[-0.025em] lg:text-[clamp(4rem,6.9vw,6.75rem)]" style={{ perspective: 900 }}>
+      <div className="wrap pointer-events-none relative z-10 pt-10 lg:py-8">
+        <h1 className="text-[clamp(2.6rem,11.8vw,5rem)] leading-[0.95] tracking-[-0.025em] lg:text-[clamp(3.5rem,min(6.9vw,12.5svh),6.75rem)]" style={{ perspective: 900 }}>
           {headline.map((line, i) => (
             <motion.span
               key={line}
@@ -38,7 +40,7 @@ export default function Hero() {
           ))}
         </h1>
         <p className="mt-7 max-w-[32rem] text-lg sm:text-xl">
-          I’m a software developer in Indore, India, working with React, Node.js and Java/Spring Boot. Four of my projects are live on the web.
+          I’m a software developer in Indore, India, working with React, Node.js and Java/Spring Boot. Most recently, I worked on the backend of a national research portal at ICAR.
         </p>
         <div className="mt-8 flex flex-col gap-3 *:pointer-events-auto sm:flex-row">
           <Link to="/#projects" className="btn btn-primary">View projects</Link>
@@ -56,7 +58,7 @@ export default function Hero() {
             <img src={p.face} alt="" width="1280" height="800" className="h-auto w-3/4 rounded-lg" style={{ transform: 'rotateX(48deg) rotateZ(-28deg)' }} />
           </div>
         )}
-        {hasWebGL && (
+        {hasWebGL && started && (
           <div className="absolute inset-0">
             <Scene onFail={() => setReady(false)}>
               <StackScene projects={projects} index={index} theme={theme} playing={!paused && !reduced} reduced={reduced} progress={scrollYProgress} active={inView} onReady={onReady} interactive side />
@@ -65,15 +67,15 @@ export default function Hero() {
         )}
       </div>
 
-      <div className="relative z-10 mx-auto flex w-full items-center justify-center pb-10 lg:absolute lg:right-[4%] lg:bottom-6 lg:w-[47%] lg:pb-0">
-        <div role="group" aria-label="Choose the project shown in the 3D model" className="flex flex-wrap justify-center">
+      <div className="relative z-10 mx-auto flex w-full items-center justify-center pb-10 lg:absolute lg:right-[2%] lg:bottom-5 lg:w-[49%] lg:pb-0">
+        <div role="group" aria-label="Choose the project shown in the 3D model" className="flex flex-wrap justify-center xl:flex-nowrap">
           {projects.map((x, i) => (
             <button
               key={x.slug}
               type="button"
               aria-pressed={i === index}
               onClick={() => setIndex(i)}
-              className={`min-h-11 border-b-2 px-2 text-sm whitespace-nowrap sm:px-3 sm:text-base ${i === index ? 'border-accent font-semibold text-ink' : 'border-transparent text-muted hover:text-ink'}`}
+              className={`min-h-11 border-b-2 px-2 text-sm whitespace-nowrap 2xl:px-3 2xl:text-base ${i === index ? 'border-accent font-semibold text-ink' : 'border-transparent text-muted hover:text-ink'}`}
             >
               {x.name}
             </button>
